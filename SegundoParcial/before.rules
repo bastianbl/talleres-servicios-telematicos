@@ -20,6 +20,9 @@
 # El Servidor 2 respondera al Servidor 1.
 # Esto evita problemas de rutas asimetricas.
 -A POSTROUTING -o eth2 -s 192.168.56.0/24 -d 192.168.50.2 -j MASQUERADE
+# Salida a Internet de las redes internas a traves del firewall
+-A POSTROUTING -o eth0 -s 192.168.56.0/24 -j MASQUERADE
+-A POSTROUTING -o eth0 -s 192.168.50.0/24 -j MASQUERADE
 
 COMMIT
 
